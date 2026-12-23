@@ -1,7 +1,7 @@
 #include <mod/amlmod.h>
 #include <mod/logger.h>
 
-MYMOD(com.pal.gearshifter, GearShifterSA, 2.1, Pal)
+MYMOD(com.pal.gearshifter, GearShifterSA, 2.2, Pal)
 NEEDGAME(com.rockstargames.gtasa)
 
 struct CRect { float left, top, right, bottom; };
@@ -26,5 +26,6 @@ ON_MOD_LOAD()
     void* hGame = aml->GetLibHandle("libGTASA.so");
     DrawRect = (DrawRect_t)aml->GetSym(hGame, "_ZN8CSprite2d8DrawRectERK5CRectRK5CRGBA");
     HOOKSYM(HudDraw, hGame, "_ZN4CHud4DrawEv");
-    logger->Info("GearShifterSA v2.1 loaded, DrawRect=%p", (void*)DrawRect);
+    logger->Info("GearShifterSA v2.2 loaded, DrawRect=%p", (void*)DrawRect);
+    aml->ShowToast(false, "GearShifterSA v2.2 loaded!");
 }
