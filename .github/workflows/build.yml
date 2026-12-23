@@ -1,0 +1,40 @@
+name: Build GearShifterSA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Android NDK
+        uses: nttld/setup-ndk@v1
+        with:
+          ndk-version: r25c
+
+      - name: Clone AML template
+        run: |
+          git clone --depth 1 https://github.com/AndroidModLoader/AndroidModLoader.git aml
+          ls -R aml/template_of_mod
+
+      - name: Copy our main.cpp
+        run: |
+          cp main.cpp aml/template_of_mod/main.cpp
+          cat aml/template_of_mod/Android.mk
+          cat aml/template_of_mod/Application.mk
+
+      - name: Build mod
+        run: |
+          cd aml/template_of_mod
+          $ANDROID_NDK_HOME/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=./Android.mk NDK_APPLICATION_MK=./Application.mk
+
+      - name: Upload result
+        uses: actions/upload-artifact@v4
+        with:
+          name: GearShifterSA
+          path: aml/template_of_mod/libs/
